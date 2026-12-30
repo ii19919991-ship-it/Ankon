@@ -1,0 +1,3090 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f9f8fc">
+  <meta name="description" content="Turn an HTML file, PHP project, ZIP archive, or live website into a signed Android APK in minutes with ANKON 9S.">
+  <link rel="canonical" href="https://apkcreatorx.cv/">
+  <meta property="og:title" content="ANKON 9S — HTML to APK">
+  <meta property="og:description" content="Turn HTML, PHP, ZIP or a website link into a signed Android APK.">
+  <meta property="og:image" content="https://apkcreatorx.cv/og-image.png">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <title>ANKON 9S — Make your project into an app</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-soft: #f1f5fa;
+      --surface-muted: #f6f8fb;
+      --ink: #19293a;
+      --ink-secondary: #4a5b6d;
+      --muted: #6b7c8e;
+      --line: #e1e9f1;
+      --line-strong: #d7e1ec;
+      --accent: #0a84ff;
+      --accent-hover: #006fe6;
+      --accent-soft: #eaf4fe;
+      --accent-ring: rgba(10,132,255, 0.16);
+      --ok: #0d9c76;
+      --ok-soft: #e9f9f3;
+      --ok-line: #bfead9;
+      --err: #c9384a;
+      --err-soft: #fdf0f2;
+      --err-line: #f4cdd2;
+      --shadow-sm: 0 2px 10px rgba(25,41,58, 0.04);
+      --shadow-md: 0 12px 32px rgba(28,57,88, 0.08);
+      --shadow-lg: 0 24px 64px rgba(28,57,88, 0.11);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 24px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    img, svg {
+      display: block;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      border-bottom: 1px solid rgba(225,233,241, 0.85);
+      background: rgba(248,250,252, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .nav {
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      overflow: hidden;
+      background: var(--accent);
+      box-shadow: 0 6px 16px rgba(10,132,255, 0.24);
+      flex-shrink: 0;
+    }
+
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-name {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .brand-tag {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      color: var(--ink-secondary);
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .nav-links a {
+      transition: color 0.16s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .ping-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 34px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .ping-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ok);
+      flex-shrink: 0;
+    }
+
+    .ping-pill.offline .ping-dot {
+      background: var(--err);
+    }
+
+    .ping-pill.offline {
+      color: var(--err);
+      border-color: var(--err-line);
+      background: var(--err-soft);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 18px;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .btn-sm {
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: 10px;
+      font-size: 13px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(10,132,255, 0.24);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 12px 24px rgba(10,132,255, 0.28);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--line-strong);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 36px 0 32px;
+      background:
+        radial-gradient(640px 380px at 88% 12%, rgba(10,132,255, 0.09), transparent 70%),
+        radial-gradient(520px 360px at 8% 82%, rgba(13,156,118, 0.06), transparent 70%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      align-items: center;
+      gap: 36px;
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(36px, 4.9vw, 58px);
+      line-height: 1.06;
+      letter-spacing: -0.04em;
+      font-weight: 850;
+      color: var(--ink);
+    }
+
+    h1 .accent {
+      color: var(--accent);
+    }
+
+    .hero-copy {
+      max-width: 490px;
+      margin: 18px 0 0;
+      font-size: 16.5px;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .hero-facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      margin-top: 26px;
+      padding: 0;
+      list-style: none;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .hero-facts li {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .hero-facts svg {
+      width: 15px;
+      height: 15px;
+      color: var(--ok);
+      flex-shrink: 0;
+    }
+
+    /* Hero Preview Card */
+    .preview-stage {
+      position: relative;
+      max-width: 460px;
+      width: 100%;
+      margin-inline: auto;
+    }
+
+    .preview-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+
+    .preview-bar {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-muted);
+    }
+
+    .win-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #dde4ec;
+    }
+
+    .win-dot.r { background: #ef8f96; }
+    .win-dot.y { background: #f2c96c; }
+    .win-dot.g { background: #6fd1a9; }
+
+    .preview-url {
+      flex: 1;
+      max-width: 220px;
+      margin-inline: auto;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: 11px;
+      font-family: var(--mono);
+      color: var(--muted);
+      text-align: center;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .preview-body {
+      padding: 26px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      background: linear-gradient(180deg, #ffffff 0%, #f7f9fc 100%);
+    }
+
+    .phone-frame {
+      width: 196px;
+      flex-shrink: 0;
+      padding: 9px;
+      border-radius: 30px;
+      background: #1c2d3f;
+      box-shadow: 0 18px 40px rgba(25,41,58, 0.22);
+    }
+
+    .phone-screen {
+      border-radius: 22px;
+      background: #ffffff;
+      overflow: hidden;
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .phone-status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 14px 6px;
+      font-size: 9px;
+      font-weight: 700;
+      color: #ffffff;
+      background: var(--preview-color, var(--accent));
+      transition: background 0.2s ease;
+    }
+
+    .phone-appbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px 12px;
+      background: var(--preview-color, var(--accent));
+      color: #ffffff;
+      transition: background 0.2s ease;
+    }
+
+    .phone-app-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: rgba(255,255,255, 0.22);
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 800;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .phone-app-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .phone-app-name {
+      font-size: 12px;
+      font-weight: 750;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .phone-content {
+      padding: 14px 12px;
+      display: grid;
+      gap: 10px;
+      flex: 1;
+      align-content: start;
+    }
+
+    .mock-banner {
+      height: 68px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--surface-soft), #e6f1fd);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 5px;
+    }
+
+    .mock-bar {
+      height: 6px;
+      border-radius: 99px;
+      background: rgba(25,41,58, 0.14);
+    }
+
+    .mock-bar.short { width: 58%; }
+    .mock-bar.med { width: 82%; }
+    .mock-bar.dark { background: rgba(25,41,58, 0.24); }
+
+    .mock-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .mock-tile {
+      height: 46px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface-muted);
+    }
+
+    .mock-btn {
+      height: 28px;
+      margin-top: 4px;
+      border-radius: 8px;
+      background: var(--preview-color, var(--accent));
+      opacity: 0.92;
+      transition: background 0.2s ease;
+    }
+
+    .phone-nav {
+      height: 20px;
+      display: grid;
+      place-items: center;
+      border-top: 1px solid #edf2f7;
+    }
+
+    .phone-nav-pill {
+      width: 54px;
+      height: 3.5px;
+      border-radius: 99px;
+      background: #d2dbe4;
+    }
+
+    .preview-meta {
+      display: grid;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .meta-item {
+      padding: 12px 13px;
+      border-radius: 13px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .meta-label {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .meta-value {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 3px;
+      font-size: 13px;
+      font-weight: 750;
+      color: var(--ink);
+    }
+
+    .meta-value.ok {
+      color: var(--ok);
+    }
+
+    .meta-value svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    /* Sections */
+    .section {
+      padding: 40px 0;
+    }
+
+    .section-band {
+      background: var(--surface);
+      border-block: 1px solid var(--line);
+    }
+
+    .section-head {
+      max-width: 600px;
+      margin: 0 auto 20px;
+      text-align: center;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(26px, 3.6vw, 38px);
+      line-height: 1.14;
+      letter-spacing: -0.035em;
+      font-weight: 820;
+      color: var(--ink);
+    }
+
+    .section-head p {
+      margin: 10px 0 0;
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    /* Builder Card */
+    .builder-shell {
+      max-width: 880px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .builder-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-muted);
+    }
+
+    .builder-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .builder-sub {
+      margin-top: 2px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .builder-tag {
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--ok-soft);
+      border: 1px solid var(--ok-line);
+      color: var(--ok);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .builder-body {
+      padding: 24px;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      padding: 5px;
+      border-radius: 13px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+    }
+
+    .tab {
+      min-height: 42px;
+      padding: 8px 10px;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .tab svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .tab:hover {
+      color: var(--ink);
+    }
+
+    .tab[aria-selected="true"] {
+      background: var(--surface);
+      color: var(--accent);
+      box-shadow: 0 2px 8px rgba(25,41,58, 0.08);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .field {
+      display: grid;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field-label {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+    }
+
+    .opt {
+      font-weight: 500;
+      color: var(--muted);
+      font-size: 11.5px;
+    }
+
+    .input,
+    .select {
+      width: 100%;
+      height: 46px;
+      padding: 0 13px;
+      border: 1px solid var(--line-strong);
+      border-radius: 11px;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 14px;
+      outline: 0;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input:focus,
+    .select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-ring);
+    }
+
+    .input::placeholder {
+      color: #a0adba;
+    }
+
+    .field-hint {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .update-token-note {
+      margin-top: 2px;
+      padding: 8px 11px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .update-token-note[hidden] {
+      display: none;
+    }
+
+    .mode-panel[hidden] {
+      display: none;
+    }
+
+    /* Dropzone */
+    .dropzone {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-height: 76px;
+      padding: 14px 16px;
+      border: 1.5px dashed var(--line-strong);
+      border-radius: 13px;
+      background: var(--surface-muted);
+      cursor: pointer;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .dropzone:hover,
+    .dropzone.dragover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .dropzone.has-file {
+      border-style: solid;
+      border-color: var(--accent);
+      background: #f9fcff;
+    }
+
+    .drop-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .drop-icon svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .drop-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .drop-text {
+      min-width: 0;
+      flex: 1;
+      display: grid;
+      gap: 2px;
+    }
+
+    .drop-main {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .drop-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .drop-clear {
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .drop-clear:hover {
+      border-color: var(--err-line);
+      color: var(--err);
+      background: var(--err-soft);
+    }
+
+    .php-notice {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: #fff8eb;
+      border: 1px solid #f0ddb3;
+      color: #6f4e11;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .php-notice svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Customization Accordion */
+    .custom-panel {
+      margin-top: 18px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface-muted);
+      overflow: hidden;
+    }
+
+    .custom-summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      font-size: 13.5px;
+      font-weight: 750;
+      color: var(--ink);
+      user-select: none;
+    }
+
+    .custom-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .custom-summary-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .custom-summary-left svg {
+      width: 16px;
+      height: 16px;
+      color: var(--accent);
+    }
+
+    .custom-chevron {
+      width: 18px;
+      height: 18px;
+      color: var(--muted);
+      transition: transform 0.2s ease;
+    }
+
+    .custom-panel[open] .custom-chevron {
+      transform: rotate(180deg);
+    }
+
+    .custom-body {
+      padding: 4px 16px 18px;
+      border-top: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .custom-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 13px;
+      margin-top: 14px;
+    }
+
+    .custom-field {
+      display: grid;
+      gap: 5px;
+      font-size: 12.5px;
+      font-weight: 650;
+      color: var(--ink-secondary);
+    }
+
+    .custom-field .input,
+    .custom-field .select {
+      height: 42px;
+      font-size: 13.5px;
+    }
+
+    .color-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      height: 42px;
+      padding: 0 10px;
+      border: 1px solid var(--line-strong);
+      border-radius: 11px;
+      background: var(--surface);
+    }
+
+    .color-row input[type="color"] {
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border: 0;
+      border-radius: 7px;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .color-hex {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      text-transform: uppercase;
+    }
+
+    .file-inline {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--line-strong);
+      border-radius: 11px;
+      background: var(--surface);
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .checks-title {
+      margin: 18px 0 10px;
+      font-size: 12px;
+      font-weight: 750;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .checks-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .check-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 8px 11px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+
+    .check-chip:has(input:checked) {
+      border-color: rgba(10,132,255, 0.35);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .check-chip input {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--accent);
+      margin: 0;
+      flex-shrink: 0;
+    }
+
+    /* Inline Status Banner */
+    .build-status {
+      margin-top: 18px;
+      padding: 13px 15px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--surface-muted);
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+
+    .build-status[hidden] {
+      display: none;
+    }
+
+    .build-status.loading {
+      border-color: #cde4fd;
+      background: var(--accent-soft);
+      color: #006fe6;
+    }
+
+    .build-status.success {
+      border-color: var(--ok-line);
+      background: var(--ok-soft);
+      color: #0b6950;
+    }
+
+    .build-status.error {
+      border-color: var(--err-line);
+      background: var(--err-soft);
+      color: #8f2230;
+    }
+
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(10,132,255, 0.25);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .builder-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    .builder-privacy {
+      max-width: 470px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .builder-privacy strong {
+      color: var(--ink-secondary);
+    }
+
+    .build-btn {
+      min-width: 168px;
+      min-height: 48px;
+      font-size: 14px;
+    }
+
+    /* Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .step-card {
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .step-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 850;
+      display: grid;
+      place-items: center;
+    }
+
+    .step-card h3 {
+      margin: 16px 0 6px;
+      font-size: 16.5px;
+      letter-spacing: -0.02em;
+    }
+
+    .step-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* Sources */
+    .source-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .source-card {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--bg);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .source-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--line-strong);
+      box-shadow: var(--shadow-md);
+      background: var(--surface);
+    }
+
+    .source-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+    }
+
+    .source-icon svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .source-card h3 {
+      margin: 14px 0 6px;
+      font-size: 15px;
+      letter-spacing: -0.015em;
+    }
+
+    .source-card p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .limits-bar {
+      margin-top: 20px;
+      padding: 18px 22px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      display: grid;
+      grid-template-columns: 1.1fr repeat(3, 1fr);
+      align-items: center;
+      gap: 14px;
+    }
+
+    .limits-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .limit-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .limit-item strong {
+      display: block;
+      color: var(--ink);
+      font-size: 13px;
+    }
+
+    .limit-check {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ok);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .limit-check svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    /* FAQ */
+    .faq-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+      gap: 48px;
+      align-items: start;
+    }
+
+    .faq-intro p {
+      margin: 12px 0 22px;
+      font-size: 14.5px;
+      color: var(--muted);
+      max-width: 340px;
+    }
+
+    .faq-list {
+      border-top: 1px solid var(--line);
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .faq-q {
+      width: 100%;
+      padding: 18px 0;
+      border: 0;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .faq-plus {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--surface-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      font-weight: 500;
+      line-height: 1;
+      flex-shrink: 0;
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+
+    .faq-q[aria-expanded="true"] .faq-plus {
+      transform: rotate(45deg);
+      background: var(--accent-soft);
+    }
+
+    .faq-a {
+      padding: 0 36px 18px 0;
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+
+    .faq-a[hidden] {
+      display: none;
+    }
+
+    /* Final CTA */
+    .cta-box {
+      padding: 46px 24px;
+      border-radius: var(--radius-xl);
+      border: 1px solid #d6e7f9;
+      background: linear-gradient(135deg, #eff7ff 0%, #f9fbfe 58%, #edf9f5 100%);
+      text-align: center;
+    }
+
+    .cta-box h2 {
+      max-width: 520px;
+      margin: 8px auto 12px;
+    }
+
+    .cta-box p {
+      max-width: 460px;
+      margin: 0 auto 24px;
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-top: 56px;
+      border-top: 1px solid var(--line);
+      background: var(--surface);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .footer-inner {
+      padding: 28px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .footer-copy {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .footer-copy a {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .footer-copy a:hover {
+      color: var(--accent);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      z-index: 60;
+      right: 18px;
+      bottom: max(18px, env(safe-area-inset-bottom));
+      max-width: min(360px, calc(100vw - 36px));
+      padding: 13px 16px;
+      border-radius: 13px;
+      border: 1px solid var(--line-strong);
+      background: var(--ink);
+      color: #ffffff;
+      box-shadow: var(--shadow-lg);
+      font-size: 13px;
+      font-weight: 550;
+      line-height: 1.4;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .hero-copy {
+        max-width: 580px;
+      }
+
+      .preview-stage {
+        max-width: 520px;
+      }
+
+      .source-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .limits-bar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .limits-title {
+        grid-column: 1 / -1;
+      }
+
+      .checks-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .faq-layout {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .nav-actions .btn {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .wrap {
+        width: min(100% - 28px, 560px);
+      }
+
+      .nav {
+        min-height: 62px;
+      }
+
+      .hero {
+        padding: 26px 0 24px;
+      }
+
+      h1 {
+        font-size: clamp(32px, 9.2vw, 44px);
+      }
+
+      .hero-copy {
+        font-size: 15px;
+      }
+
+      .hero-actions {
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+
+      .preview-body {
+        flex-direction: column;
+        padding: 22px 18px;
+        gap: 16px;
+      }
+
+      .preview-meta {
+        width: 100%;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .section {
+        padding: 30px 0;
+      }
+
+      .section-head {
+        margin-bottom: 18px;
+      }
+
+      .builder-top {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 18px;
+        gap: 10px;
+      }
+
+      .builder-body {
+        padding: 16px;
+      }
+
+      .tabs {
+        gap: 4px;
+        padding: 4px;
+      }
+
+      .tab {
+        font-size: 12px;
+        padding: 8px 6px;
+        gap: 5px;
+      }
+
+      .tab svg {
+        width: 14px;
+        height: 14px;
+      }
+
+      .form-grid,
+      .custom-grid {
+        grid-template-columns: 1fr;
+        gap: 13px;
+      }
+
+      /* Prevent iOS Safari auto-zoom on focus */
+      .input,
+      .select,
+      .custom-field .input,
+      .custom-field .select {
+        font-size: 16px;
+      }
+
+      .checks-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .builder-footer {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+      }
+
+      .build-btn {
+        width: 100%;
+      }
+
+      .steps-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .source-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .limits-bar {
+        grid-template-columns: 1fr;
+        padding: 16px 18px;
+      }
+
+      .faq-a {
+        padding-right: 0;
+      }
+
+      .cta-box {
+        padding: 36px 20px;
+      }
+
+      .cta-box .btn {
+        width: 100%;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 24px 0;
+        gap: 16px;
+      }
+    }
+
+    @media (max-width: 390px) {
+      .preview-meta {
+        grid-template-columns: 1fr;
+      }
+
+      .checks-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .tab svg {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+<style id="cx-home-fix">
+@media(max-width:640px){
+ .preview-body{padding:16px 14px!important;gap:12px!important}
+ .preview-meta{display:grid!important;grid-template-columns:1fr 1fr!important;width:100%}
+ .phone{width:190px!important}
+ .hero-actions{margin-top:20px}.hero-facts{margin-top:16px}
+ .final-cta{padding:28px 18px!important}
+ footer{padding-top:28px!important}
+}
+</style><style id="cx-home-centered">
+/* centered clean responsive */
+.hero{padding:34px 0 30px!important}
+.hero .wrap,.hero-grid{display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important;gap:26px!important}
+.hero-copy{max-width:760px;margin:0 auto;text-align:center}
+.hero-copy h1,.hero-copy p{margin-left:auto;margin-right:auto}
+.hero-actions,.hero-facts{justify-content:center!important}
+.preview{width:min(680px,100%);margin:0 auto}
+.section{padding:36px 0!important}
+.section-head{text-align:center!important;margin:0 auto 18px!important;max-width:720px}
+.section-head p{margin-left:auto;margin-right:auto}
+.builder-shell{max-width:860px;margin:0 auto}
+.builder-top{text-align:center;justify-items:center}
+.limits-bar,.checks-grid,.faq-list,.cta-box{max-width:860px;margin-left:auto;margin-right:auto}
+.cta-box{text-align:center}
+footer .wrap{text-align:center}
+.footer-links{justify-content:center}
+/* phone inside animation */
+.phone-frame{animation:cxFloat 5s ease-in-out infinite}
+@keyframes cxFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.phone-screen{position:relative}
+.phone-screen::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);transform:translateX(-120%);animation:cxShine 4.5s ease-in-out infinite;pointer-events:none}
+@keyframes cxShine{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.phone-status,.phone-appbar{background-size:180% 180%!important;animation:cxGrad 6s ease infinite}
+@keyframes cxGrad{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.mock-banner{position:relative;overflow:hidden}
+.mock-banner::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-100%);animation:cxShimmer 2.8s ease-in-out infinite}
+@keyframes cxShimmer{to{transform:translateX(100%)}}
+.mock-bar{transform-origin:left;animation:cxBar 2.6s ease-in-out infinite}
+.mock-bar.med{animation-delay:.25s}.mock-bar.dark{animation-delay:.5s}
+@keyframes cxBar{0%,100%{transform:scaleX(.72);opacity:.65}50%{transform:scaleX(1);opacity:1}}
+.mock-tile{animation:cxPop 3.2s ease-in-out infinite}
+.mock-tile:nth-child(2){animation-delay:.35s}
+@keyframes cxPop{0%,100%{transform:translateY(0);box-shadow:none}50%{transform:translateY(-3px);box-shadow:0 8px 18px rgba(10,132,255,.16)}}
+.mock-btn{animation:cxPulse 2.2s ease-in-out infinite}
+@keyframes cxPulse{0%,100%{transform:scale(1);opacity:.92}50%{transform:scale(1.035);opacity:1}}
+.phone-nav-pill{animation:cxNav 3s ease-in-out infinite}
+@keyframes cxNav{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
+.phone-app-icon{animation:cxIcon 3s ease-in-out infinite}
+@keyframes cxIcon{0%,100%{transform:scale(1)}50%{transform:scale(1.08) rotate(-3deg)}}
+/* reveal */
+.cx-reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.cx-reveal.cx-in{opacity:1;transform:none}
+@media(max-width:640px){
+ .hero{padding:26px 0 24px!important}.section{padding:28px 0!important}
+ .hero-copy h1{font-size:clamp(30px,9vw,40px)!important;line-height:1.12}
+ .preview-body{flex-direction:column!important;padding:18px 14px!important;gap:14px!important}
+ .phone-frame{width:196px!important}
+ .preview-meta{display:grid!important;grid-template-columns:1fr 1fr!important;width:100%}
+ .hero-actions{flex-direction:column;width:100%}.hero-actions .btn{width:100%;justify-content:center}
+}
+@media(min-width:641px) and (max-width:900px){.preview-body{gap:18px!important}}
+@media(prefers-reduced-motion:reduce){.phone-frame,.phone-screen::after,.mock-banner::after,.mock-bar,.mock-tile,.mock-btn,.phone-nav-pill,.phone-app-icon{animation:none!important}.cx-reveal{opacity:1;transform:none;transition:none}}
+</style><style id="cx-home-v19">
+:root{--font:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+html,body{overflow-x:clip!important}body{font-family:var(--font);letter-spacing:-.011em;position:relative}
+h1,h2,h3,.brand-name,.section-head h2,.builder-top h2{font-family:"Sora","Inter",sans-serif;letter-spacing:-.035em}
+h1{font-weight:800}h2{font-weight:700}
+button,input,select,textarea{font-family:var(--font)}
+/* subtle grid background */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+background-image:linear-gradient(rgba(10,132,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(10,132,255,.055) 1px,transparent 1px);
+background-size:44px 44px;
+-webkit-mask-image:radial-gradient(ellipse 90% 62% at 50% 0%,#000 30%,transparent 78%);
+mask-image:radial-gradient(ellipse 90% 62% at 50% 0%,#000 30%,transparent 78%)}
+/* beautiful footer */
+.site-footer{margin-top:48px;border-top:0;background:linear-gradient(180deg,rgba(255,255,255,.55),#edf4fc);position:relative}
+.site-footer::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(720px,86%);height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--accent),#0d9c76,transparent)}
+.footer-inner{flex-direction:column!important;align-items:center!important;text-align:center;gap:16px!important;padding:36px 0 30px!important}
+.footer-inner .brand{flex-direction:column;gap:10px}
+.footer-inner .brand-mark{width:52px;height:52px;border-radius:15px;box-shadow:0 12px 26px rgba(10,132,255,.28)}
+.footer-inner .brand-text{align-items:center}
+.footer-inner .brand-name{font-size:17px}
+.footer-copy{font-size:13px}
+.footer-links{justify-content:center;gap:10px!important}
+.footer-links a{padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:#fff;box-shadow:var(--shadow-sm);transition:.18s}
+.footer-links a:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 8px 18px rgba(10,132,255,.15)}
+@media(max-width:640px){body::before{background-size:34px 34px}.footer-inner{padding:30px 0 26px!important}}
+</style><style id="cx-home-v21">
+/* Sliding tab indicator */
+.tabs{position:relative;isolation:isolate;--cx-tab:0}
+.tabs::before{content:"";position:absolute;top:5px;bottom:5px;left:5px;z-index:0;
+width:calc((100% - 22px)/3);border-radius:9px;background:var(--surface);
+box-shadow:0 2px 10px rgba(25,41,58,.10),0 0 0 1px rgba(10,132,255,.08);
+transform:translateX(calc(var(--cx-tab) * (100% + 6px)));
+transition:transform .42s cubic-bezier(.22,1,.36,1)}
+.tab{position:relative;z-index:1;background:transparent!important;box-shadow:none!important;
+transition:color .28s ease,transform .16s ease;-webkit-tap-highlight-color:transparent}
+.tab:active{transform:scale(.97)}
+.tab svg{transition:transform .32s cubic-bezier(.22,1,.36,1),opacity .25s ease;opacity:.72}
+.tab[aria-selected="true"] svg{transform:scale(1.14);opacity:1}
+.mode-panel{will-change:opacity,transform}
+.form-grid{transition:height .42s cubic-bezier(.22,1,.36,1)}
+/* FAQ smooth accordion */
+.faq-q{transition:color .25s ease;-webkit-tap-highlight-color:transparent}
+.faq-q:hover{color:var(--accent)}
+.faq-plus{transition:transform .38s cubic-bezier(.22,1,.36,1),background .28s ease,color .28s ease,box-shadow .28s ease}
+.faq-q[aria-expanded="true"] .faq-plus{transform:rotate(135deg);background:var(--accent);color:#fff;
+box-shadow:0 4px 12px rgba(10,132,255,.32)}
+.faq-a{overflow:hidden;will-change:height,opacity,transform}
+.faq-item{transition:background .3s ease}
+@media(prefers-reduced-motion:reduce){
+.tabs::before,.tab,.tab svg,.form-grid,.faq-plus,.faq-q{transition:none!important}}
+</style><style id="cx-home-v23">
+/* Micro responsive effects: lift, press, shadow, underline */
+:root{--cx-ease:cubic-bezier(.22,1,.36,1)}
+.source-card,.step-card,.meta-item,.limit-item,.faq-item,.preview-card,.check-chip,.opt,.dropzone{
+ transition:transform .28s var(--cx-ease),box-shadow .28s var(--cx-ease),border-color .28s ease,background-color .28s ease!important;
+ will-change:transform}
+@media(hover:hover){
+ .source-card:hover,.step-card:hover{transform:translateY(-5px)!important;box-shadow:0 18px 38px rgba(65,128,194,.16)!important;border-color:rgba(10,132,255,.45)!important}
+ .meta-item:hover,.limit-item:hover{transform:translateY(-3px)!important;box-shadow:0 10px 24px rgba(65,128,194,.13)!important;border-color:rgba(10,132,255,.4)!important}
+ .faq-item:hover{transform:translateY(-2px)!important;box-shadow:0 12px 28px rgba(65,128,194,.12)!important;border-color:rgba(10,132,255,.38)!important}
+ .preview-card:hover{transform:translateY(-4px)!important;box-shadow:0 30px 70px rgba(65,128,194,.2)!important}
+ .check-chip:hover,.opt:hover{transform:translateY(-2px)!important;box-shadow:0 8px 18px rgba(65,128,194,.14)!important;border-color:rgba(10,132,255,.45)!important}
+ .dropzone:hover{transform:translateY(-2px)!important;border-color:rgba(10,132,255,.6)!important;box-shadow:0 12px 28px rgba(65,128,194,.13)!important}
+ .source-card:hover .source-icon{transform:scale(1.08) rotate(-3deg)}
+ .step-card:hover .step-num{transform:scale(1.1)}
+ .btn:hover{transform:translateY(-2px)!important}
+ .btn-primary:hover{box-shadow:0 14px 30px rgba(10,132,255,.38)!important}
+ .btn-secondary:hover{box-shadow:0 10px 24px rgba(65,128,194,.16)!important;border-color:rgba(10,132,255,.5)!important}
+ .tab:hover{transform:translateY(-1px)}
+ .brand:hover .brand-mark{transform:scale(1.06) rotate(-3deg)}
+ .footer-inner a:hover{transform:translateY(-2px)}
+}
+.source-icon,.step-num,.brand-mark{transition:transform .28s var(--cx-ease)!important}
+.btn,.tab,.footer-inner a{
+ transition:transform .22s var(--cx-ease),box-shadow .22s var(--cx-ease),border-color .22s ease,background-color .22s ease,color .22s ease!important}
+.source-card:active,.step-card:active,.meta-item:active,.limit-item:active,.faq-item:active,.check-chip:active,.opt:active,.dropzone:active{
+ transform:translateY(-1px) scale(.985)!important;box-shadow:0 6px 16px rgba(65,128,194,.14)!important;transition-duration:.09s!important}
+.btn:active{transform:translateY(0) scale(.96)!important;box-shadow:0 4px 12px rgba(65,128,194,.2)!important;transition-duration:.08s!important}
+.tab:active{transform:scale(.97)!important;transition-duration:.08s!important}
+.footer-inner a:active{transform:scale(.96)!important}
+.nav-links a{position:relative;transition:color .22s ease!important}
+.nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:2px;border-radius:2px;
+ background:linear-gradient(90deg,#0a84ff,#3da5ff);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--cx-ease)}
+.nav-links a:hover::after,.nav-links a:focus-visible::after{transform:scaleX(1)}
+.input,.select{transition:border-color .22s ease,box-shadow .22s ease,transform .22s var(--cx-ease)!important}
+.input:focus,.select:focus{transform:translateY(-1px);box-shadow:0 8px 20px rgba(10,132,255,.14)!important}
+a:focus-visible,button:focus-visible,.tab:focus-visible,.faq-q:focus-visible{
+ outline:2px solid rgba(10,132,255,.75)!important;outline-offset:3px}
+.hero-facts>*{transition:transform .25s var(--cx-ease)}
+@media(hover:hover){.hero-facts>*:hover{transform:translateY(-2px)}}
+@media(prefers-reduced-motion:reduce){
+ .source-card,.step-card,.meta-item,.limit-item,.faq-item,.preview-card,.check-chip,.opt,.dropzone,
+ .btn,.tab,.footer-inner a,.source-icon,.step-num,.brand-mark,.input,.select{
+  transition:none!important;transform:none!important}
+ .nav-links a::after{transition:none}
+}
+</style><style id="cx-home-v24">
+/* Remove blue tap highlight / click outline everywhere */
+*{-webkit-tap-highlight-color:transparent!important}
+html,body,a,button,input,select,textarea,label,summary,[tabindex]{
+ -webkit-tap-highlight-color:transparent!important}
+a:focus,button:focus,input:focus,select:focus,textarea:focus,label:focus,summary:focus,[tabindex]:focus{
+ outline:none!important}
+a:focus-visible,button:focus-visible,.tab:focus-visible,.faq-q:focus-visible{
+ outline:none!important;box-shadow:0 0 0 3px rgba(10,132,255,.35)!important}
+/* Info (i) icon opposite the upload/label row + small popup */
+.cx-label-row{display:flex!important;align-items:center;justify-content:space-between;gap:10px;width:100%}
+.cx-info-wrap{position:relative;display:inline-flex;flex:none}
+.cx-info-btn{width:22px;height:22px;padding:0;display:grid;place-items:center;border-radius:50%;
+ border:1px solid rgba(10,132,255,.45);background:rgba(10,132,255,.1);color:#0a84ff;cursor:pointer;
+ transition:transform .2s cubic-bezier(.22,1,.36,1),background-color .2s ease,box-shadow .2s ease}
+.cx-info-btn svg{width:14px;height:14px}
+@media(hover:hover){.cx-info-btn:hover{transform:translateY(-1px) scale(1.08);background:rgba(10,132,255,.18);box-shadow:0 6px 14px rgba(65,128,194,.18)}}
+.cx-info-btn:active{transform:scale(.92)}
+.cx-info-btn[aria-expanded="true"]{background:#0a84ff;color:#fff}
+.builder-privacy{display:flex;align-items:center}
+.cx-info-pop{position:fixed;z-index:9999;width:min(300px,calc(100vw - 32px));padding:14px 16px 15px;
+ background:#fff;color:#1f3c5a;border:1px solid rgba(10,132,255,.35);border-radius:16px;
+ box-shadow:0 22px 50px rgba(43,85,130,.24);opacity:0;transform:translateY(6px) scale(.97);
+ transform-origin:top right;transition:opacity .22s ease,transform .22s cubic-bezier(.22,1,.36,1)}
+.cx-info-pop.open{opacity:1;transform:translateY(0) scale(1)}
+.cx-info-pop-title{font-weight:700;font-size:14px;margin:0 24px 5px 0;color:#1f3c5a}
+.cx-info-pop-body{font-size:13px;line-height:1.55;color:#596d83}
+.cx-info-close{position:absolute;top:6px;right:8px;width:26px;height:26px;padding:0;border:0;border-radius:50%;
+ background:rgba(10,132,255,.1);color:#0a84ff;font-size:17px;line-height:1;cursor:pointer;
+ display:grid;place-items:center;transition:transform .18s ease,background-color .18s ease}
+.cx-info-close:active{transform:scale(.9)}
+@media(prefers-reduced-motion:reduce){.cx-info-pop,.cx-info-btn,.cx-info-close{transition:none}}
+</style><style id="cx-home-v25">
+/* Meta cards: balanced, centered, equal height, clean typography */
+.preview-meta{align-items:stretch!important;grid-auto-rows:1fr!important}
+.meta-item{display:flex!important;flex-direction:column!important;align-items:center!important;
+ justify-content:center!important;text-align:center!important;min-height:76px!important;
+ padding:14px 12px!important;box-sizing:border-box!important}
+.meta-label{display:block!important;width:100%!important;text-align:center!important;
+ font-size:10px!important;font-weight:700!important;letter-spacing:.09em!important;line-height:1.35!important;
+ text-transform:uppercase!important;color:var(--muted)!important;margin:0!important}
+.meta-value{display:flex!important;align-items:center!important;justify-content:center!important;
+ width:100%!important;text-align:center!important;gap:6px!important;margin-top:6px!important;
+ font-size:14px!important;font-weight:750!important;line-height:1.3!important;letter-spacing:-.01em!important}
+.meta-value svg{width:15px!important;height:15px!important;flex:none!important}
+@media(min-width:961px){
+ .preview-meta{display:flex!important;flex-direction:column!important;gap:10px!important}
+ .meta-item{flex:1 1 auto!important;min-height:64px!important;padding:12px 14px!important}
+ .meta-label,.meta-value{white-space:nowrap!important}
+ .meta-value{font-size:14px!important}
+}
+@media(max-width:640px){
+ .preview-meta{gap:10px!important}
+ .meta-item{min-height:78px!important;padding:13px 8px!important;border-radius:16px!important}
+ .meta-label{font-size:9.5px!important;letter-spacing:.08em!important}
+ .meta-value{font-size:13.5px!important;margin-top:5px!important}
+}
+@media(max-width:390px){
+ .preview-meta{grid-template-columns:1fr 1fr!important}
+ .meta-value{font-size:12.5px!important}
+}
+</style><style id="cx-home-v26">
+/* Build panel: original live-log style */
+.build-panel[hidden],.build-details[hidden],.build-panel [hidden]{display:none!important}
+.build-panel{width:100%;margin:14px 0 0;padding:18px;background:linear-gradient(150deg,#fff,#f5faff);border:1px solid #deebf8;border-radius:16px;color:#2f445c;box-shadow:0 8px 24px -22px #5a8dc3;animation:buildRise .3s ease both;text-align:left}
+.build-head{display:flex;gap:11px;align-items:center}.build-mark{width:42px;height:42px;display:grid;place-items:center;flex:none;border-radius:14px;background:#e5f2ff;color:#0a84ff;font-size:19px;font-weight:800}.build-head-copy{flex:1;min-width:0}.build-head h2{font-size:17px;letter-spacing:-.025em;margin:0}.build-head p{font-size:11px;color:#8394a7;margin:4px 0 0}
+.build-state{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:800;color:#0a84ff;margin:17px 0 9px}.build-state-dot{width:7px;height:7px;border-radius:50%;background:#3da5ff;box-shadow:0 0 0 4px #e8f3ff;animation:buildPulse 1.1s ease-in-out infinite}
+.build-state[data-state=complete]{color:#23845d}.build-state[data-state=complete] .build-state-dot{background:#43bb85;box-shadow:0 0 0 4px #dff8e9;animation:none}
+.build-state[data-state=failed]{color:#b13f58}.build-state[data-state=failed] .build-state-dot{background:#db6178;box-shadow:0 0 0 4px #fff0f2;animation:none}
+.build-progress{height:6px;border-radius:99px;background:#e8f3ff;overflow:hidden;margin:0 0 10px}.build-progress i{display:block;height:100%;width:4%;border-radius:99px;background:linear-gradient(90deg,#0a84ff,#3da5ff);transition:width .35s ease}
+.build-log{list-style:none;margin:0;padding:12px;max-height:170px;overflow:auto;background:#233241;color:#d7e5f3;border-radius:13px;font:11px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace}
+.build-log li{display:grid;grid-template-columns:auto 1fr;gap:9px;overflow-wrap:anywhere}.build-log time{color:#a5b7c9}.build-log .is-error{color:#ffafba}.build-log .is-ok{color:#8fe3bb}
+.build-details{margin-top:14px}.build-details h3{margin:0 0 9px;font-size:13px}.build-facts{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.build-fact{padding:9px 10px;background:#fff;border:1px solid #e6eff9;border-radius:10px;min-width:0}
+.build-fact small,.build-hash small{display:block;color:#8e9eaf;font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.build-fact strong{display:block;margin-top:4px;font-size:11.5px;line-height:1.45;overflow-wrap:anywhere}
+.build-hash{margin-top:7px;padding:9px 10px;background:#fff;border:1px solid #e6eff9;border-radius:10px}
+.build-hash-row{display:flex;align-items:flex-start;gap:8px;margin-top:5px}.build-hash code{flex:1;min-width:0;overflow-wrap:anywhere;color:#4f6780;font:10px/1.5 ui-monospace,monospace}
+.build-copy{flex:none;border:0;border-radius:7px;padding:5px 7px;background:#ebf5ff;color:#0a84ff;font-size:10px;font-weight:800;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.build-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.build-action{flex:1 1 140px;border:1px solid #dfebf8;border-radius:11px;padding:11px 10px;background:#f1f8ff;color:#0a84ff;font:700 12px system-ui;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s ease,box-shadow .15s ease}
+.build-action:hover{transform:translateY(-2px)}.build-action:active{transform:scale(.98)}
+.build-action.primary{color:#fff;border:0;background:linear-gradient(115deg,#0a84ff,#3da5ff)}
+.build-note{margin:9px 0 0;text-align:center;color:#919fae;font-size:10px;line-height:1.45}
+@keyframes buildRise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes buildPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
+@media(max-width:480px){.build-panel{padding:14px}.build-facts{gap:5px}.build-fact{padding:8px}.build-log{max-height:140px}.build-action{flex:1 1 44%}}
+@media(prefers-reduced-motion:reduce){.build-panel,.build-state-dot{animation:none}}
+</style><style id="cx-home-v28">
+/* App icon live preview: img fills the small box exactly */
+#iconPreviewBox{position:relative;width:52px;height:52px;border-radius:14px;transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s ease}
+#dropIcon.has-file #iconPreviewBox{box-shadow:0 8px 20px -8px rgba(10,132,255,.55);border-color:var(--accent)}
+#iconPreviewBox img,.phone-app-icon img{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:100%;max-height:100%;object-fit:cover;display:block;border-radius:inherit}
+.phone-app-icon{position:relative}
+#iconPreviewBox img.cx-pop,.phone-app-icon img.cx-pop{animation:cxIconPop .35s cubic-bezier(.22,1,.36,1) both}
+@keyframes cxIconPop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){#iconPreviewBox img.cx-pop,.phone-app-icon img.cx-pop{animation:none}}
+</style><style id="cx-home-v29">
+.builder-footer[hidden],#buildButton[hidden]{display:none!important}
+.build-actions{display:grid!important;grid-template-columns:1fr 1fr;gap:9px}
+.build-actions #buildDownloadBtn{grid-column:1/-1;padding:15px 12px;font-size:14px;border-radius:13px;box-shadow:0 12px 26px -12px rgba(10,132,255,.65)}
+.build-actions #buildAnotherBtn{grid-column:1/-1;padding:13px 12px;font-size:13px;background:#fff}
+.build-actions .build-action{width:100%}
+</style><style id="cx-home-v30">
+a.hero-kicker{text-decoration:none;cursor:pointer;transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s}
+a.hero-kicker:hover{transform:translateY(-2px);box-shadow:0 10px 22px -12px rgba(10,132,255,.55)}
+a.hero-kicker:active{transform:scale(.97)}
+</style><style id="cx-home-v32">
+/* Medium original CreatorX hero */
+.hero-kicker{display:inline-flex!important;align-items:center;gap:7px;padding:7px 14px!important;margin-bottom:18px!important;
+ background:#eff7ff!important;border:1px solid #dbecff!important;border-radius:999px!important;box-shadow:none!important;
+ color:#0a84ff!important;font-size:12.5px!important;font-weight:700!important;letter-spacing:.02em!important;text-transform:none!important}
+.hero-grid h1{font-size:clamp(34px,8.5vw,46px)!important;line-height:1.12!important;font-weight:800!important;letter-spacing:-.03em!important;color:#1e3248!important}
+.hero-grid h1 .accent{background:linear-gradient(92deg,#0a84ff,#3da5ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.hero-copy{font-size:15.5px!important;line-height:1.6!important;color:#718192!important;max-width:520px}
+.hero-actions{display:flex!important;flex-direction:row!important;flex-wrap:wrap;gap:12px!important;width:auto;max-width:none;margin-top:24px!important}
+.hero-actions .btn{width:auto!important;min-height:50px!important;border-radius:14px!important;font-size:15px!important;font-weight:650!important;justify-content:center!important;padding:13px 22px!important}
+.cx-hero-primary{background:linear-gradient(135deg,#0a84ff,#0a84ff 60%,#006fe6)!important;color:#fff!important;border:0!important;box-shadow:0 12px 24px -14px rgba(10,132,255,.65)!important;gap:9px}
+.cx-hero-primary svg{width:18px;height:18px}
+.cx-hero-secondary{background:#fff!important;color:#3a5169!important;border:1px solid #e4ecf5!important;box-shadow:0 8px 20px -16px rgba(43,85,130,.35)!important}
+@media(hover:hover){.hero-actions .btn:hover{transform:translateY(-2px)!important}}
+.hero-actions .btn:active{transform:scale(.98)!important}
+.hero-facts{margin-top:18px!important;font-size:13px!important}
+@media(min-width:961px){.hero-grid h1{font-size:clamp(40px,3.6vw,50px)!important}.hero-copy{max-width:500px!important}}
+@media(max-width:640px){
+ .hero-actions{flex-direction:column!important;align-items:center}
+ .hero-actions .btn{width:min(100%,340px)!important;min-height:50px!important;font-size:15px!important}
+ .hero-copy{font-size:15px!important}
+}
+</style><style id="cx-home-v33">
+/* Telegram popup */
+.cx-tg-scrim{position:fixed;inset:0;z-index:120;background:rgba(30,50,72,.42);backdrop-filter:blur(4px);display:grid;place-items:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .25s}
+.cx-tg-scrim.show{opacity:1;pointer-events:auto}
+.cx-tg-pop{position:relative;width:min(100%,340px);background:#fff;border:1px solid #e4ecf5;border-radius:22px;padding:28px 24px 24px;text-align:center;box-shadow:0 30px 70px -20px rgba(43,85,130,.45);transform:translateY(14px) scale(.97);transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.cx-tg-scrim.show .cx-tg-pop{transform:none}
+.cx-tg-pop img{display:block;margin:0 auto;width:64px;height:64px;border-radius:18px;box-shadow:0 12px 26px -12px rgba(10,132,255,.6)}
+.cx-tg-pop h2{margin:14px 0 18px;font-size:20px;letter-spacing:-.02em;color:#1e3248}
+.cx-tg-btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:14px;background:linear-gradient(135deg,#0a84ff,#0a84ff 60%,#006fe6);color:#fff;font-weight:700;font-size:15px;text-decoration:none;box-shadow:0 12px 24px -14px rgba(10,132,255,.7);transition:transform .2s}
+.cx-tg-btn:hover{transform:translateY(-2px)} .cx-tg-btn:active{transform:scale(.98)}
+.cx-tg-x{position:absolute;top:10px;right:10px;width:32px;height:32px;border:0;border-radius:50%;background:#eff7ff;color:#006fe6;font-size:16px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.cx-tg-scrim,.cx-tg-pop{transition:none}}
+</style><style id="cx-home-v34">
+/* Telegram popup icon */
+.cx-tg-icon{width:72px;height:72px;margin:0 auto;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#3e91ea,#1977dd);box-shadow:0 16px 32px -14px rgba(25,119,221,.75),inset 0 1px 0 rgba(255,255,255,.45)}
+.cx-tg-icon svg{width:36px;height:36px;margin-left:-3px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.18))}
+.cx-tg-pop h2{margin:16px 0 18px}
+.cx-tg-btn{background:linear-gradient(135deg,#2aabee,#2582e5 60%,#1977dd);box-shadow:0 14px 26px -14px rgba(37,130,229,.8);gap:9px}
+.cx-tg-btn svg{width:19px;height:19px;margin-left:-2px;flex:none}
+</style><style id="cx-nav-visible">
+/* Navigation shown directly in the header (no menu button) */
+.nav-links a{white-space:nowrap}
+.hero .hero-copy{margin-top:18px!important}
+@media(max-width:960px){
+ .nav{flex-wrap:wrap;row-gap:0;padding-top:10px}
+ .nav-links{margin-top:4px}
+ .nav-links{order:3;width:100%;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 20px;padding:2px 0 10px;font-size:13px}
+ .nav-links a{padding:5px 0}
+ .nav-links a::after{bottom:0}
+}
+@media(max-width:760px){html{scroll-padding-top:150px}}
+@media(min-width:761px) and (max-width:960px){html{scroll-padding-top:128px}}
+@media(max-height:500px){.site-header{position:static}html{scroll-padding-top:0}}
+</style>
+<style id="cx-shine">
+/* Glossy glow and moving shine */
+.btn-primary,.cx-hero-primary,.build-action.primary{
+ position:relative;overflow:hidden;isolation:isolate;color:#fff!important;text-shadow:0 1px 2px rgba(0,50,120,.35);
+ background:linear-gradient(135deg,#3da5ff 0%,#0a84ff 45%,#006fe6 100%)!important;
+ box-shadow:0 10px 26px -6px rgba(10,132,255,.65),inset 0 1px 0 rgba(255,255,255,.45)!important}
+.btn-primary::after,.build-action.primary::after{
+ content:"";position:absolute;top:0;bottom:0;left:0;width:45%;pointer-events:none;
+ background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);
+ transform:translateX(-130%) skewX(-18deg);animation:cxGlint 3.2s ease-in-out infinite}
+@keyframes cxGlint{0%,45%{transform:translateX(-130%) skewX(-18deg)}80%,100%{transform:translateX(330%) skewX(-18deg)}}
+.hero-grid h1 .accent{background:linear-gradient(100deg,#006fe6 20%,#0a84ff 38%,#8fd0ff 50%,#0a84ff 62%,#006fe6 80%)!important;
+ background-size:220% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;animation:cxSheen 4s linear infinite}
+@keyframes cxSheen{from{background-position:120% 0}to{background-position:-100% 0}}
+@media(prefers-reduced-motion:reduce){.btn-primary::after,.build-action.primary::after,.hero-grid h1 .accent{animation:none}}
+</style>
+<style id="cx-calm">.cx-reveal{transform:none!important}</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="ANKON 9S home">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="data:image/jpeg;base64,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" alt="" width="38" height="38">
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">ANKON 9S</span>
+          <span class="brand-tag">Web to Android, in minutes</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#builder">Builder</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#sources">Formats</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://t.me/Unknown4XC" target="_blank" rel="noopener">Docs ↗</a>
+        <a href="https://t.me/Unknown4XC" target="_blank" rel="noopener">Updates ↗</a>
+      </nav>
+
+      <div class="nav-actions">
+        <span class="ping-pill" id="cxPingWrap" title="API latency">
+          <span class="ping-dot" aria-hidden="true"></span>
+          <span id="cxPing">Checking…</span>
+        </span>
+        <a class="btn btn-primary btn-sm" href="#builder">
+          Start building
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+
+
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <a class="hero-kicker" href="https://info.apkcreatorx.cv/" target="_blank" rel="noopener" title="See what is new">✦ Version 3.3.0 · What's new ↗</a>
+          <h1>Make your project<br><span class="accent">into an app.</span></h1>
+          <p class="hero-copy">Drop in an HTML file, a ZIP project, a PHP app or a live website link — and walk away with a signed Android APK, ready to install on any phone. Free, no sign-up, straight from your browser.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary cx-hero-primary" href="#builder">Build your APK
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn-secondary cx-hero-secondary" href="#how-it-works">See how it works</a>
+          </div>
+          <ul class="hero-facts" aria-label="Service highlights">
+            <li>
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 10 3.2 3.2L15.5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Free &amp; no sign-up
+            </li>
+            <li>
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 10 3.2 3.2L15.5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Signed APK output
+            </li>
+            <li>
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 10 3.2 3.2L15.5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Android 6.0+
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-band" id="builder">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-kicker">Online Builder</span>
+          <h2>Build your APK</h2>
+          <p>Choose your source and name your app. Your signed APK will be ready to download here when finished.</p>
+        </div>
+
+        <div class="builder-shell">
+          <div class="builder-top">
+            <div>
+              <div class="builder-title">Create your Android app</div>
+              <div class="builder-sub">Instant browser upload · Signed APK · No account required</div>
+            </div>
+            <span class="builder-tag">FREE · LIVE BUILD</span>
+          </div>
+
+          <div class="builder-body">
+            <div class="tabs" role="tablist" aria-label="Choose your source">
+              <button class="tab" type="button" role="tab" aria-selected="true" aria-controls="panel-html" id="tab-html" data-mode="html">
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M6 3.5h5.5l3 3V16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.6"/><path d="M11.5 3.5V7h3.5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+                HTML / ZIP
+              </button>
+              <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="panel-url" id="tab-url" data-mode="url">
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="6.8" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 10h13M10 3.3c1.8 1.8 2.6 4 2.6 6.7s-.8 4.9-2.6 6.7C8.2 14.9 7.4 12.7 7.4 10s.8-4.9 2.6-6.7Z" stroke="currentColor" stroke-width="1.4"/></svg>
+                Website link
+              </button>
+              <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="panel-php" id="tab-php" data-mode="php">
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m7 6-3 4 3 4m6-8 3 4-3 4m-1-9-2 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                PHP / ZIP
+              </button>
+            </div>
+
+            <form id="builderForm" novalidate>
+              <div class="form-grid">
+                <div class="field">
+                  <label class="field-label" for="appName">App name</label>
+                  <input class="input" id="appName" type="text" placeholder="My App" maxlength="80" autocomplete="off" required>
+                </div>
+
+                <div class="field">
+                  <label class="field-label" for="packageName">
+                    <span>Package name</span>
+                    <span class="opt">optional</span>
+                  </label>
+                  <input class="input" id="packageName" type="text" placeholder="com.example.myapp" autocomplete="off" spellcheck="false">
+                  <div class="update-token-note" id="updateTokenNote" hidden>Saved signing token will be included automatically to allow app updates.</div>
+                </div>
+
+                <div class="field full mode-panel" id="panel-html" role="tabpanel" aria-labelledby="tab-html">
+                  <span class="field-label">HTML or ZIP file</span>
+                  <label class="dropzone" for="htmlFile" id="dropHtml">
+                    <span class="drop-icon" aria-hidden="true">
+                      <svg viewBox="0 0 20 20" fill="none"><path d="M10 13V4m0 0L6.8 7.2M10 4l3.2 3.2M4 12.5v3h12v-3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </span>
+                    <span class="drop-text">
+                      <span class="drop-main" id="htmlFileName">Choose or drop an HTML file or ZIP</span>
+                      <span class="drop-sub" id="htmlFileMeta">.html, .htm, .zip · up to 32 MiB</span>
+                    </span>
+                    <button class="drop-clear" type="button" id="clearHtml" hidden aria-label="Remove HTML file">Remove</button>
+                  </label>
+                  <input id="htmlFile" type="file" accept=".html,.htm,.zip" class="sr-only">
+                </div>
+
+                <div class="field full mode-panel" id="panel-url" role="tabpanel" aria-labelledby="tab-url" hidden>
+                  <span class="field-label cx-label-row"><label for="siteUrl">Website address</label><span class="cx-info-wrap"><button class="cx-info-btn" type="button" aria-label="Website note" aria-expanded="false" aria-controls="cxInfoUrl" data-cx-info="cxInfoUrl"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.7"/><path d="M10 9.2v4.3M10 6.4h.01" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button></span></span>
+                  <input class="input" id="siteUrl" type="url" placeholder="https://yourwebsite.com" inputmode="url" autocomplete="url">
+                  
+                </div>
+
+                <div class="field full mode-panel" id="panel-php" role="tabpanel" aria-labelledby="tab-php" hidden>
+                  <span class="field-label cx-label-row"><span>PHP project</span><span class="cx-info-wrap"><button class="cx-info-btn" type="button" aria-label="PHP note" aria-expanded="false" aria-controls="cxInfoPhp" data-cx-info="cxInfoPhp"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.7"/><path d="M10 9.2v4.3M10 6.4h.01" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button></span></span>
+                  <label class="dropzone" for="phpFile" id="dropPhp">
+                    <span class="drop-icon" aria-hidden="true">
+                      <svg viewBox="0 0 20 20" fill="none"><path d="M10 13V4m0 0L6.8 7.2M10 4l3.2 3.2M4 12.5v3h12v-3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </span>
+                    <span class="drop-text">
+                      <span class="drop-main" id="phpFileName">Choose or drop a PHP file or ZIP</span>
+                      <span class="drop-sub" id="phpFileMeta">.php, .zip with index.php · up to 32 MiB</span>
+                    </span>
+                    <button class="drop-clear" type="button" id="clearPhp" hidden aria-label="Remove PHP file">Remove</button>
+                  </label>
+                  <input id="phpFile" type="file" accept=".php,.zip" class="sr-only">
+
+                </div>
+
+                <div class="field full">
+                  <span class="field-label">
+                    <span>App icon</span>
+                    <span class="opt">optional</span>
+                  </span>
+                  <label class="dropzone" for="appIcon" id="dropIcon">
+                    <span class="drop-icon" id="iconPreviewBox" aria-hidden="true">
+                      <svg viewBox="0 0 20 20" fill="none"><rect x="3.5" y="3.5" width="13" height="13" rx="3" stroke="currentColor" stroke-width="1.6"/><circle cx="7.5" cy="7.5" r="1.3" fill="currentColor"/><path d="m5 14 3.4-3.5 2.4 2 1.5-1.6L15 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </span>
+                    <span class="drop-text">
+                      <span class="drop-main" id="iconFileName">Choose or drop an app icon</span>
+                      <span class="drop-sub" id="iconFileMeta">Square PNG, JPG or WebP · up to 12 MiB</span>
+                    </span>
+                    <button class="drop-clear" type="button" id="clearIcon" hidden aria-label="Remove app icon">Remove</button>
+                  </label>
+                  <input id="appIcon" type="file" accept="image/png,image/jpeg,image/webp" class="sr-only">
+                </div>
+              </div>
+
+              
+
+              <div class="build-status" id="buildStatus" role="status" aria-live="polite" hidden></div><section class="build-panel" id="buildActivity" aria-labelledby="buildDialogTitle" hidden>
+<div class="build-head"><span class="build-mark" aria-hidden="true">&#10022;</span><div class="build-head-copy"><h2 id="buildDialogTitle">Building your app</h2><p id="buildDialogSubtitle">Hang tight &mdash; packaging your APK.</p></div></div>
+<div class="build-state" id="buildState" data-state="running" role="status" aria-live="polite"><span class="build-state-dot" aria-hidden="true"></span><span id="buildStateLabel">Building</span></div>
+<div class="build-progress" aria-hidden="true"><i id="buildProgressBar"></i></div>
+<ol class="build-log" id="buildLog" aria-label="Build progress log"></ol>
+<section class="build-details" id="buildDetails" hidden><h3>App information</h3>
+<div class="build-facts">
+<div class="build-fact"><small>App name</small><strong id="biName"></strong></div>
+<div class="build-fact"><small>Source</small><strong id="biMode"></strong></div>
+<div class="build-fact"><small>Package name</small><strong id="biPackage"></strong></div>
+<div class="build-fact"><small>APK size</small><strong id="biSize"></strong></div>
+<div class="build-fact"><small>File name</small><strong id="biFile"></strong></div>
+<div class="build-fact"><small>Version</small><strong id="biVersion"></strong></div>
+<div class="build-fact"><small>Built at</small><strong id="biBuilt"></strong></div>
+<div class="build-fact"><small>Elapsed time</small><strong id="biDuration"></strong></div>
+</div>
+<div class="build-hash"><small>APK SHA-256</small><div class="build-hash-row"><code id="biApkSha"></code><button class="build-copy" type="button" data-copy="biApkSha">Copy</button></div></div>
+<div class="build-hash"><small>Signing certificate SHA-1</small><div class="build-hash-row"><code id="biCertSha1"></code><button class="build-copy" type="button" data-copy="biCertSha1">Copy</button></div></div>
+<div class="build-hash"><small>Signing certificate SHA-256</small><div class="build-hash-row"><code id="biCertSha256"></code><button class="build-copy" type="button" data-copy="biCertSha256">Copy</button></div></div>
+</section>
+<div class="build-actions">
+<button class="build-action primary" id="buildDownloadBtn" type="button" hidden>Download APK</button>
+<button class="build-action" id="buildCopyMetaBtn" type="button" hidden>Copy details</button>
+<button class="build-action" id="buildTxtBtn" type="button" hidden>Download .txt</button>
+<button class="build-action" id="buildAnotherBtn" type="button" hidden>Build Another</button>
+</div>
+<p class="build-note" id="buildDialogNote">Keep this page open until your APK is ready.</p>
+</section>
+
+              <div class="builder-footer">
+<div class="builder-privacy"><span class="cx-info-wrap"><button class="cx-info-btn" type="button" aria-label="Quick note" aria-expanded="false" aria-controls="cxInfoQuick" data-cx-info="cxInfoQuick"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.7"/><path d="M10 9.2v4.3M10 6.4h.01" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button></span></div>
+                <button class="btn btn-primary build-btn" id="buildButton" type="submit">
+                  <span id="buildButtonText">Build APK</span>
+                  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how-it-works">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-kicker">How It Works</span>
+          <h2>Three steps. No setup.</h2>
+          <p>Package a web project you already have without installing Android Studio or Gradle.</p>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-num">01</span>
+            <h3>Pick your source</h3>
+            <p>Upload a single HTML page, a zipped web project, a PHP file/ZIP, or enter any live HTTPS website URL.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">02</span>
+            <h3>Name your app</h3>
+            <p>Set your app name, package ID and icon. Everything else is handled automatically.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">03</span>
+            <h3>Download &amp; install</h3>
+            <p>Receive a signed APK file ready to install and test on Android 6.0 and newer devices.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-band" id="sources">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-kicker">Supported Formats</span>
+          <h2>Bring your kind of project</h2>
+          <p>Pick the build mode that matches your files today.</p>
+        </div>
+        <div class="source-grid">
+          <article class="source-card">
+            <span class="source-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none"><path d="M6 3.5h5.5l3 3V16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.5"/><path d="M11.5 3.5V7h3.5M7.5 10.5h5m-5 3h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </span>
+            <h3>Single HTML file</h3>
+            <p>A self-contained page with inline CSS and JavaScript ready to run offline inside the app.</p>
+          </article>
+          <article class="source-card">
+            <span class="source-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none"><path d="M3.5 6.5h5l1.5 1.7h6.5v7.3a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1V7.5a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 6V5.2a1 1 0 0 1 1-1h4l1.4 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </span>
+            <h3>Multi-page ZIP</h3>
+            <p>Bundle HTML pages, stylesheets, scripts, fonts, and images with index.html at the root.</p>
+          </article>
+          <article class="source-card">
+            <span class="source-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="6.8" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h13M10 3.3c1.8 1.8 2.6 4 2.6 6.7s-.8 4.9-2.6 6.7C8.2 14.9 7.4 12.7 7.4 10s.8-4.9 2.6-6.7Z" stroke="currentColor" stroke-width="1.3"/></svg>
+            </span>
+            <h3>Live website URL</h3>
+            <p>Wrap your deployed website as a clean Android app. Changes on your server show up instantly.</p>
+          </article>
+          <article class="source-card">
+            <span class="source-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none"><path d="m7 6-3 4 3 4m6-8 3 4-3 4m-1-9-2 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <h3>PHP project</h3>
+            <p>Simple PHP files or ZIP archives with index.php. Databases and file uploads are not supported.</p>
+          </article>
+        </div>
+
+        <div class="limits-bar">
+          <div class="limits-title">File size limits</div>
+          <div class="limit-item">
+            <span class="limit-check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="m3 8 3 3 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span><strong>HTML / ZIP</strong>Up to 32 MiB</span>
+          </div>
+          <div class="limit-item">
+            <span class="limit-check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="m3 8 3 3 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span><strong>PHP / ZIP</strong>Up to 32 MiB</span>
+          </div>
+          <div class="limit-item">
+            <span class="limit-check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="m3 8 3 3 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span><strong>App icon</strong>Up to 12 MiB</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="wrap faq-layout">
+        <div class="faq-intro">
+          <span class="section-kicker">FAQ</span>
+          <h2>The short version, before you build.</h2>
+          <p>Quick answers about project types, file limits, security, and updating your app.</p>
+          <a class="btn btn-secondary btn-sm" href="https://docs.apkcreatorx.cv/" target="_blank" rel="noopener">Read developer docs ↗</a>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a1">
+              Does it cost anything?
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a" id="faq-a1" hidden>Building is free with no sign-up required. Standard file size limits and the shared build queue apply.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a2">
+              Can my app have more than one page?
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a" id="faq-a2" hidden>Yes. Package all pages, styles, scripts, and assets into a ZIP with <code>index.html</code> at the root or inside a single project folder.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a3">
+              Can I turn my website into an app?
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a" id="faq-a3" hidden>Yes. Switch to the Website link tab and enter your URL. The app opens your live website, so it requires an internet connection.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a4">
+              Will my PHP project run?
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a" id="faq-a4" hidden>Simple PHP pages and forms can work. Databases like SQLite, persistent file writes, and PHP file uploads are not supported. Test on a real phone before distributing.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a5">
+              Why won't my update install over the old app?
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a" id="faq-a5" hidden>An update must use the same package name and signing key as the original APK. Keep the same browser storage to send your saved update token automatically.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a6">
+              Can people read my code inside the APK?
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a" id="faq-a6" hidden>Files are encrypted inside the APK, but the app still needs to read them at runtime, so a determined person could access them. Never embed private API keys or credentials.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <div class="cta-box">
+        <span class="section-kicker">Ready When You Are</span>
+        <h2>Take your web project to Android today.</h2>
+        <p>Upload your files or paste your website URL and download a signed APK in minutes.</p>
+        <a class="btn btn-primary" href="#builder">
+          Open the APK Builder
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <a class="brand" href="#top">
+          <span class="brand-mark" aria-hidden="true">
+            <img src="data:image/jpeg;base64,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" alt="" width="38" height="38">
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">ANKON 9S</span>
+            <span class="brand-tag">Web to Android, in minutes</span>
+          </span>
+        </a>
+        <div class="footer-copy">© <span id="year"></span> ANKON 9S. Developed by <strong>ANKON 9S</strong></div>
+      </div>
+      <div class="footer-links">
+        <a href="https://t.me/Unknown4XC" target="_blank" rel="noopener">Developer docs ↗</a>
+        <a href="https://t.me/Unknown4XC" target="_blank" rel="noopener">Updates ↗</a>
+        
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const $ = (id) => document.getElementById(id);
+      const MIB = 1024 * 1024;
+      const LIMITS = { html: 32 * MIB, php: 32 * MIB, icon: 12 * MIB };
+      const MODE_LABELS = { html: 'HTML / ZIP', url: 'Website link', php: 'PHP / ZIP' };
+
+      const formatBytes = (bytes) => {
+        if (!bytes && bytes !== 0) return '';
+        if (bytes < 1024) return bytes + ' B';
+        if (bytes < MIB) return (bytes / 1024).toFixed(1) + ' KB';
+        return (bytes / MIB).toFixed(2) + ' MiB';
+      };
+
+      // Toast helper
+      const toast = $('toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 5200);
+      }
+
+      // Inline status banner
+      const statusBox = $('buildStatus');
+      function setStatus(kind, text) {
+        if (!kind) {
+          statusBox.hidden = true;
+          statusBox.className = 'build-status';
+          statusBox.textContent = '';
+          return;
+        }
+        statusBox.hidden = false;
+        statusBox.className = 'build-status ' + kind;
+        statusBox.replaceChildren();
+        if (kind === 'loading') {
+          const sp = document.createElement('span');
+          sp.className = 'spinner';
+          sp.setAttribute('aria-hidden', 'true');
+          statusBox.appendChild(sp);
+        }
+        const span = document.createElement('span');
+        span.textContent = text;
+        statusBox.appendChild(span);
+      }
+
+      // Live preview sync
+      const phoneFrame = $('phoneFrame');
+      const previewAppName = $('previewAppName');
+      const previewUrl = $('previewUrl');
+      const previewMode = $('previewMode');
+      const previewIcon = $('previewIcon');
+      const appNameInput = $('appName');
+      const siteUrlInput = $('siteUrl');
+      const pkgInput = $('packageName');
+      const updateTokenNote = $('updateTokenNote');
+
+      let currentIconUrl = null;
+
+      function refreshPreviewName() {
+        const name = appNameInput.value.trim();
+        if (previewAppName) previewAppName.textContent = name || 'My App';
+        if (previewIcon && !currentIconUrl) {
+          previewIcon.textContent = (name ? name[0] : 'A').toUpperCase();
+        }
+      }
+
+      function refreshPreviewUrl() {
+        if (!previewUrl) return;
+        const activeMode = getActiveMode();
+        if (activeMode === 'url') {
+          const raw = siteUrlInput.value.trim();
+          previewUrl.textContent = raw ? raw.replace(/^https?:\/\//i, '').replace(/\/$/, '') : 'yourwebsite.com';
+        } else {
+          const fileId = activeMode === 'html' ? 'htmlFile' : 'phpFile';
+          const f = $(fileId).files && $(fileId).files[0];
+          previewUrl.textContent = f ? f.name : (activeMode === 'html' ? 'index.html' : 'index.php');
+        }
+      }
+
+      function refreshUpdateTokenNote() {
+        const hasToken = Boolean(localStorage.getItem('cx-update-token'));
+        updateTokenNote.hidden = !(hasToken && pkgInput.value.trim());
+      }
+
+      appNameInput.addEventListener('input', refreshPreviewName);
+      siteUrlInput.addEventListener('input', refreshPreviewUrl);
+      pkgInput.addEventListener('input', refreshUpdateTokenNote);
+
+
+      // Tabs
+      const tabs = [...document.querySelectorAll('.tab')];
+      const panels = [...document.querySelectorAll('.mode-panel')];
+      function getActiveMode() {
+        const active = document.querySelector('.tab[aria-selected="true"]');
+        return active ? active.dataset.mode : 'html';
+      }
+      const tabsWrap = document.querySelector('.tabs');
+      const formGrid = document.querySelector('.form-grid');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let tabAnimating = false;
+      tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => {
+          const prevIndex = tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true');
+          if (index === prevIndex) return;
+          const dir = index > prevIndex ? 1 : -1;
+          const mode = tab.dataset.mode;
+          const incoming = document.getElementById('panel-' + mode);
+          const oldH = formGrid ? formGrid.offsetHeight : 0;
+          tabs.forEach((item) => item.setAttribute('aria-selected', String(item === tab)));
+          if (tabsWrap) tabsWrap.style.setProperty('--cx-tab', index);
+          panels.forEach((panel) => { panel.hidden = panel !== incoming; });
+          if (previewMode) previewMode.textContent = MODE_LABELS[mode] || mode;
+          refreshPreviewUrl();
+          setStatus(null);
+          if (reduceMotion || !incoming || !incoming.animate) return;
+          incoming.animate([
+            { opacity: 0, transform: 'translateX(' + (dir * 22) + 'px)' },
+            { opacity: 1, transform: 'translateX(0)' }
+          ], { duration: 380, easing: 'cubic-bezier(.22,1,.36,1)' });
+          if (formGrid && oldH) {
+            const newH = formGrid.offsetHeight;
+            if (Math.abs(newH - oldH) > 2 && !tabAnimating) {
+              tabAnimating = true;
+              formGrid.style.height = oldH + 'px';
+              formGrid.style.overflow = 'hidden';
+              requestAnimationFrame(() => { formGrid.style.height = newH + 'px'; });
+              setTimeout(() => {
+                formGrid.style.height = '';
+                formGrid.style.overflow = '';
+                tabAnimating = false;
+              }, 450);
+            }
+          }
+        });
+      });
+
+      // File inputs + drag & drop + preview
+      function setupDropzone(cfg) {
+        const input = $(cfg.inputId);
+        const zone = $(cfg.zoneId);
+        const nameEl = $(cfg.nameId);
+        const metaEl = $(cfg.metaId);
+        const clearBtn = $(cfg.clearId);
+
+        function renderEmpty() {
+          nameEl.textContent = cfg.emptyTitle;
+          metaEl.textContent = cfg.emptyMeta;
+          zone.classList.remove('has-file');
+          clearBtn.hidden = true;
+          if (cfg.onClear) cfg.onClear();
+          refreshPreviewUrl();
+        }
+
+        function applyFile(file) {
+          if (!file) {
+            renderEmpty();
+            return;
+          }
+          if (cfg.maxBytes && file.size > cfg.maxBytes) {
+            showToast(cfg.label + ' exceeds the ' + formatBytes(cfg.maxBytes) + ' limit.');
+            input.value = '';
+            renderEmpty();
+            return;
+          }
+          nameEl.textContent = file.name;
+          metaEl.textContent = formatBytes(file.size) + ' · ready to upload';
+          zone.classList.add('has-file');
+          clearBtn.hidden = false;
+          if (cfg.onFile) cfg.onFile(file);
+          refreshPreviewUrl();
+        }
+
+        input.addEventListener('change', () => {
+          applyFile(input.files && input.files[0]);
+        });
+
+        clearBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          input.value = '';
+          renderEmpty();
+        });
+
+        ['dragenter', 'dragover'].forEach((evt) => {
+          zone.addEventListener(evt, (e) => {
+            e.preventDefault();
+            zone.classList.add('dragover');
+          });
+        });
+
+        ['dragleave', 'drop'].forEach((evt) => {
+          zone.addEventListener(evt, (e) => {
+            e.preventDefault();
+            zone.classList.remove('dragover');
+          });
+        });
+
+        zone.addEventListener('drop', (e) => {
+          const files = e.dataTransfer && e.dataTransfer.files;
+          if (files && files.length) {
+            try {
+              const dt = new DataTransfer();
+              dt.items.add(files[0]);
+              input.files = dt.files;
+            } catch (_) {}
+            applyFile(files[0]);
+          }
+        });
+      }
+
+      const defaultIconSvg = $('iconPreviewBox').innerHTML;
+
+      setupDropzone({
+        inputId: 'htmlFile',
+        zoneId: 'dropHtml',
+        nameId: 'htmlFileName',
+        metaId: 'htmlFileMeta',
+        clearId: 'clearHtml',
+        label: 'HTML / ZIP file',
+        maxBytes: LIMITS.html,
+        emptyTitle: 'Choose or drop an HTML file or ZIP',
+        emptyMeta: '.html, .htm, .zip · up to 32 MiB'
+      });
+
+      setupDropzone({
+        inputId: 'phpFile',
+        zoneId: 'dropPhp',
+        nameId: 'phpFileName',
+        metaId: 'phpFileMeta',
+        clearId: 'clearPhp',
+        label: 'PHP / ZIP file',
+        maxBytes: LIMITS.php,
+        emptyTitle: 'Choose or drop a PHP file or ZIP',
+        emptyMeta: '.php, .zip with index.php · up to 32 MiB'
+      });
+
+      setupDropzone({
+        inputId: 'appIcon',
+        zoneId: 'dropIcon',
+        nameId: 'iconFileName',
+        metaId: 'iconFileMeta',
+        clearId: 'clearIcon',
+        label: 'App icon',
+        maxBytes: LIMITS.icon,
+        emptyTitle: 'Choose or drop an app icon',
+        emptyMeta: 'Square PNG, JPG or WebP · up to 12 MiB',
+        onFile: (file) => {
+          const showIcon = (src) => {
+            currentIconUrl = src;
+            const thumb = document.createElement('img');
+            thumb.className = 'cx-pop';
+            thumb.alt = 'App icon preview';
+            thumb.src = src;
+            $('iconPreviewBox').replaceChildren(thumb);
+            const prev = document.createElement('img');
+            prev.className = 'cx-pop';
+            prev.alt = '';
+            prev.src = src;
+            if (previewIcon) previewIcon.replaceChildren(prev);
+          };
+          try {
+            const reader = new FileReader();
+            reader.onload = () => showIcon(String(reader.result));
+            reader.onerror = () => showIcon(URL.createObjectURL(file));
+            reader.readAsDataURL(file);
+          } catch (_) {
+            showIcon(URL.createObjectURL(file));
+          }
+        },
+        onClear: () => {
+          if (currentIconUrl) {
+            if (currentIconUrl.startsWith('blob:')) URL.revokeObjectURL(currentIconUrl);
+            currentIconUrl = null;
+          }
+          $('iconPreviewBox').innerHTML = defaultIconSvg;
+          refreshPreviewName();
+        }
+      });
+
+      // FAQ accordion — smooth height + fade, one open at a time
+      const faqButtons = [...document.querySelectorAll('.faq-q')];
+      function faqSet(button, openIt) {
+        const panel = $(button.getAttribute('aria-controls'));
+        if (!panel) return;
+        button.setAttribute('aria-expanded', String(openIt));
+        if (reduceMotion || !panel.animate) { panel.hidden = !openIt; return; }
+        panel.getAnimations().forEach((a) => a.cancel());
+        if (openIt) {
+          panel.hidden = false;
+          const hgt = panel.scrollHeight;
+          const anim = panel.animate([
+            { height: '0px', opacity: 0, transform: 'translateY(-6px)', paddingBottom: '0px' },
+            { height: hgt + 'px', opacity: 1, transform: 'translateY(0)', paddingBottom: '18px' }
+          ], { duration: 400, easing: 'cubic-bezier(.22,1,.36,1)' });
+          anim.onfinish = () => { panel.style.height = ''; };
+        } else {
+          const hgt = panel.offsetHeight;
+          const anim = panel.animate([
+            { height: hgt + 'px', opacity: 1, transform: 'translateY(0)', paddingBottom: '18px' },
+            { height: '0px', opacity: 0, transform: 'translateY(-6px)', paddingBottom: '0px' }
+          ], { duration: 340, easing: 'cubic-bezier(.22,1,.36,1)' });
+          anim.onfinish = () => { panel.hidden = true; panel.style.height = ''; };
+        }
+      }
+      faqButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+          const willOpen = button.getAttribute('aria-expanded') !== 'true';
+          faqButtons.forEach((other) => {
+            if (other !== button && other.getAttribute('aria-expanded') === 'true') faqSet(other, false);
+          });
+          faqSet(button, willOpen);
+        });
+      });
+
+      // Live API ping
+      const pingEls = [
+        { text: $('cxPing'), wrap: $('cxPingWrap') }
+      ];
+      async function ping() {
+        const t = performance.now();
+        try {
+          const r = await fetch('https://api.apkcreatorx.cv/api/status/ping', { cache: 'no-store' });
+          if (!r.ok) throw new Error('offline');
+          const ms = Math.max(1, Math.round(performance.now() - t)) + ' ms';
+          pingEls.forEach(({ text, wrap }) => {
+            if (text) text.textContent = ms;
+            if (wrap) wrap.classList.remove('offline');
+          });
+        } catch (_) {
+          pingEls.forEach(({ text, wrap }) => {
+            if (text) text.textContent = 'Offline';
+            if (wrap) wrap.classList.add('offline');
+          });
+        }
+      }
+      ping();
+      setInterval(ping, 5000);
+
+      // Build submit handler (preserves exact FormData & API contract)
+      const form = $('builderForm');
+      const buildBtn = $('buildButton');
+      const buildBtnText = $('buildButtonText');
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (buildBtn.disabled) return;
+
+        const mode = getActiveMode();
+        const name = appNameInput.value.trim();
+        if (!name) {
+          showToast('Enter your app name first.');
+          setStatus('error', 'Please enter an app name before building.');
+          appNameInput.focus();
+          return;
+        }
+
+        const fd = new FormData();
+        fd.append('app_name', name);
+
+        const pkg = pkgInput.value.trim();
+        if (pkg) fd.append('package_name', pkg);
+
+        if (mode === 'html') {
+          const f = $('htmlFile').files && $('htmlFile').files[0];
+          if (!f) {
+            showToast('Choose an HTML or ZIP file.');
+            setStatus('error', 'Please select an HTML or ZIP file to continue.');
+            return;
+          }
+          if (f.size > LIMITS.html) {
+            showToast('HTML / ZIP file exceeds 32 MiB.');
+            setStatus('error', 'HTML / ZIP file must be 32 MiB or smaller.');
+            return;
+          }
+          fd.append('html', f);
+        } else if (mode === 'url') {
+          let u = siteUrlInput.value.trim();
+          if (!u) {
+            showToast('Enter your website address.');
+            setStatus('error', 'Please enter your website URL to continue.');
+            siteUrlInput.focus();
+            return;
+          }
+          if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
+          try {
+            new URL(u);
+          } catch (_) {
+            showToast('Enter a valid website URL.');
+            setStatus('error', 'Please enter a valid website URL (e.g. https://example.com).');
+            siteUrlInput.focus();
+            return;
+          }
+          fd.append('url', u);
+        } else if (mode === 'php') {
+          const f = $('phpFile').files && $('phpFile').files[0];
+          if (!f) {
+            showToast('Choose a PHP file or ZIP.');
+            setStatus('error', 'Please select a PHP file or ZIP archive to continue.');
+            return;
+          }
+          if (f.size > LIMITS.php) {
+            showToast('PHP / ZIP file exceeds 32 MiB.');
+            setStatus('error', 'PHP / ZIP file must be 32 MiB or smaller.');
+            return;
+          }
+          fd.append('php', f);
+          fd.append('php_consent', 'yes');
+        }
+
+        const icon = $('appIcon').files && $('appIcon').files[0];
+        if (icon) fd.append('icon', icon);
+
+        const saved = localStorage.getItem('cx-update-token');
+        if (saved && pkg) fd.append('update_token', saved);
+
+        buildBtn.disabled = true;
+        buildBtnText.textContent = 'Building…';
+        setStatus(null);
+        try {
+          await window.__cxBuild(fd, { name: name, mode: mode, pkg: pkg,
+            onToken: function(tok){ localStorage.setItem('cx-update-token', tok); refreshUpdateTokenNote(); },
+            toast: showToast });
+        } catch (err) {
+          const msg = (err && err.message) ? err.message : 'Build failed. Try again.';
+          setStatus('error', msg);
+          showToast(msg);
+        } finally {
+          buildBtn.disabled = false;
+          buildBtnText.textContent = 'Build APK';
+        }
+      });
+
+      refreshPreviewName();
+      refreshPreviewUrl();
+      refreshUpdateTokenNote();
+      $('year').textContent = new Date().getFullYear();
+    })();
+  </script>
+<script id="cx-home-centered-js">
+(function(){var els=document.querySelectorAll('.section,.builder-shell,.preview,.cta-box');els.forEach(function(e){e.classList.add('cx-reveal')});
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('cx-in');io.unobserve(x.target)}})},{threshold:.08});els.forEach(function(e){io.observe(e)})}
+else els.forEach(function(e){e.classList.add('cx-in')});})();
+</script><div class="cx-info-pop" id="cxInfoPop" role="dialog" aria-modal="false" hidden>
+  <button class="cx-info-close" type="button" aria-label="Close note">&times;</button>
+  <div class="cx-info-pop-title" id="cxInfoPopTitle"></div>
+  <div class="cx-info-pop-body" id="cxInfoPopBody"></div>
+</div>
+<div class="cx-info-data" hidden>
+  <div id="cxInfoPhp" data-title="PHP note">SQLite, persistent storage, and PHP file uploads are unsupported.</div>
+  <div id="cxInfoUrl" data-title="Website note">Your app loads the live website directly, so an active internet connection is required on the device.</div>
+  <div id="cxInfoQuick" data-title="Quick note">Keep this tab open until your APK finishes building. Avoid putting private secrets inside client-side files.</div>
+</div><script id="cx-home-v24-js">
+(function(){
+ var pop=document.getElementById('cxInfoPop'),title=document.getElementById('cxInfoPopTitle'),
+     body=document.getElementById('cxInfoPopBody'),openBtn=null;
+ if(!pop)return;
+ function close(){pop.classList.remove('open');pop.hidden=true;
+   if(openBtn)openBtn.setAttribute('aria-expanded','false');openBtn=null;}
+ function place(btn){
+   var r=btn.getBoundingClientRect(),w=pop.offsetWidth;
+   var left=Math.min(Math.max(16,r.right-w),window.innerWidth-w-16);
+   var top=r.bottom+10;
+   if(top+pop.offsetHeight>window.innerHeight-16)top=Math.max(16,r.top-pop.offsetHeight-10);
+   pop.style.left=left+'px';pop.style.top=top+'px';
+ }
+ document.querySelectorAll('[data-cx-info]').forEach(function(btn){
+   btn.addEventListener('click',function(e){
+     e.preventDefault();e.stopPropagation();
+     if(openBtn===btn){close();return;}
+     var src=document.getElementById(btn.getAttribute('data-cx-info'));if(!src)return;
+     if(openBtn)openBtn.setAttribute('aria-expanded','false');
+     openBtn=btn;btn.setAttribute('aria-expanded','true');
+     title.textContent=src.getAttribute('data-title')||'Note';
+     body.textContent=src.textContent.trim();
+     pop.hidden=false;place(btn);
+     requestAnimationFrame(function(){pop.classList.add('open');});
+   });
+ });
+ pop.querySelector('.cx-info-close').addEventListener('click',close);
+ document.addEventListener('click',function(e){
+   if(openBtn&&!pop.contains(e.target))close();});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+ window.addEventListener('resize',function(){if(openBtn)place(openBtn);});
+ window.addEventListener('scroll',function(){if(openBtn)place(openBtn);},{passive:true});
+})();
+</script><script id="cx-home-v26-js">
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var panel=$('buildActivity'),logEl=$('buildLog'),stateEl=$('buildState'),stateLabel=$('buildStateLabel'),
+ bar=$('buildProgressBar'),details=$('buildDetails'),title=$('buildDialogTitle'),sub=$('buildDialogSubtitle'),
+ note=$('buildDialogNote'),dlBtn=$('buildDownloadBtn'),copyMetaBtn=$('buildCopyMetaBtn'),
+ txtBtn=$('buildTxtBtn'),anotherBtn=$('buildAnotherBtn');
+var blobUrl=null,metaText='',fileName='app.apk',startedAt=0,timers=[];
+var buildFooter=document.querySelector('.builder-footer');
+function setBuildFooter(show){if(buildFooter)buildFooter.hidden=!show;var bb=$('buildButton');if(bb)bb.hidden=!show;}
+function stamp(){var d=new Date();return d.toTimeString().slice(0,8)}
+function log(msg,cls){var li=document.createElement('li');var t=document.createElement('time');t.textContent=stamp();
+ var s=document.createElement('span');s.textContent=msg;if(cls)s.className=cls;li.appendChild(t);li.appendChild(s);
+ logEl.appendChild(li);logEl.scrollTop=logEl.scrollHeight;}
+function setState(st,label){stateEl.dataset.state=st;stateLabel.textContent=label;}
+function setProgress(p){bar.style.width=Math.max(4,Math.min(100,p))+'%';}
+function fmtBytes(b){if(!b&&b!==0)return'';if(b<1024)return b+' B';if(b<1048576)return (b/1024).toFixed(1)+' KB';return (b/1048576).toFixed(2)+' MiB';}
+function copyText(text,btn){function done(){if(btn){var o=btn.textContent;btn.textContent='Copied';setTimeout(function(){btn.textContent=o},1600);}}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done).catch(function(){fallback();});}
+ else fallback();
+ function fallback(){var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){}ta.remove();}}
+document.querySelectorAll('[data-copy]').forEach(function(btn){
+ btn.addEventListener('click',function(){var el=$(btn.dataset.copy);if(el)copyText(el.textContent.trim(),btn);});});
+dlBtn.addEventListener('click',function(){if(!blobUrl)return;
+ var a=document.createElement('a');a.href=blobUrl;a.download=fileName;document.body.appendChild(a);a.click();a.remove();
+ log('Download started: '+fileName,'is-ok');});
+copyMetaBtn.addEventListener('click',function(){copyText(metaText,copyMetaBtn);});
+txtBtn.addEventListener('click',function(){if(!metaText)return;
+ var url=URL.createObjectURL(new Blob([metaText],{type:'text/plain;charset=utf-8'}));
+ var a=document.createElement('a');a.href=url;a.download=fileName.replace(/\.apk$/i,'')+'-build-info.txt';
+ document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url)},4000);});
+anotherBtn.addEventListener('click',function(){
+ timers.forEach(clearTimeout);timers=[];
+ if(blobUrl){URL.revokeObjectURL(blobUrl);blobUrl=null;}
+ panel.hidden=true;details.hidden=true;logEl.replaceChildren();setBuildFooter(true);
+ [dlBtn,copyMetaBtn,txtBtn,anotherBtn].forEach(function(b){b.hidden=true});
+ var bs=$('buildStatus');if(bs){bs.hidden=true;bs.textContent='';}
+ var shell=document.querySelector('.builder-shell');
+ if(shell)shell.scrollIntoView({behavior:'smooth',block:'start'});
+ var name=$('appName');if(name)name.focus({preventScroll:true});});
+function sha256Hex(buf){if(!(window.crypto&&crypto.subtle))return Promise.resolve('');
+ return crypto.subtle.digest('SHA-256',buf).then(function(h){
+  return Array.from(new Uint8Array(h)).map(function(x){return x.toString(16).padStart(2,'0')}).join('');}).catch(function(){return''});}
+window.__cxBuild=function(fd,ctx){window.__cxRetried=false;
+ return new Promise(function(resolve,reject){
+  timers.forEach(clearTimeout);timers=[];
+  if(blobUrl){URL.revokeObjectURL(blobUrl);blobUrl=null;}
+  metaText='';startedAt=Date.now();
+  panel.hidden=false;details.hidden=true;logEl.replaceChildren();
+  [dlBtn,copyMetaBtn,txtBtn,anotherBtn].forEach(function(b){b.hidden=true});
+  title.textContent='Building your app';sub.textContent='Hang tight — packaging your APK.';
+  note.textContent='Keep this page open until your APK is ready.';
+  setState('running','Building');setProgress(6);
+  panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+  var modeLabel={html:'HTML / ZIP',url:'Website link',php:'PHP / ZIP'}[ctx.mode]||ctx.mode;
+  log('Build started for "'+ctx.name+'" ('+modeLabel+')');
+  log('Preparing your project files…');
+  var stages=[[1400,'Packaging app resources…',55],[3200,'Signing your APK…',78],[6000,'Almost there — final checks…',90]];
+  stages.forEach(function(st){timers.push(setTimeout(function(){log(st[1]);setProgress(st[2]);},st[0]));});
+  var xhr=new XMLHttpRequest();
+  xhr.open('POST','/api/v1/build',true); /*cx-home-v27 same-origin*/
+  xhr.responseType='blob';xhr.timeout=300000;
+  var lastPct=0;
+  if(xhr.upload){xhr.upload.addEventListener('progress',function(e){
+   if(e.lengthComputable&&e.total>0){var pct=Math.round(e.loaded/e.total*45)+6;
+    if(pct>=lastPct+10){lastPct=pct;log('Uploading… '+Math.round(e.loaded/e.total*100)+'%');}
+    setProgress(pct);}});}
+  xhr.onload=function(){
+   timers.forEach(clearTimeout);timers=[];
+   var elapsed=((Date.now()-startedAt)/1000).toFixed(1)+'s';
+   if(xhr.status<200||xhr.status>=300){
+    var fail=function(msg){setState('failed','Build failed');setProgress(100);
+     title.textContent='Build failed';sub.textContent='Something went wrong — check the log below.';
+     log(msg,'is-error');setBuildFooter(false);anotherBtn.hidden=false;anotherBtn.textContent='Try Again';
+     note.textContent='Fix the issue above, then build again.';reject(new Error(msg));};
+    if(xhr.response&&xhr.response.text){xhr.response.text().then(function(t){
+     var msg='Build failed (HTTP '+xhr.status+'). Please try again.';
+     try{var d=JSON.parse(t);if(d&&d.error)msg=d.error;}catch(e){}
+     fail(msg);}).catch(function(){fail('Build failed (HTTP '+xhr.status+'). Please try again.');});}
+    else fail('Build failed (HTTP '+xhr.status+'). Please try again.');
+    return;}
+   var blob=xhr.response;
+   var tok=xhr.getResponseHeader('X-Update-Token');
+   if(tok&&ctx.onToken)ctx.onToken(tok);
+   var hdr=function(n){return xhr.getResponseHeader(n)||''};
+   var encName=hdr('X-APK-Filename-Encoded');
+   try{fileName=encName?decodeURIComponent(encName):(ctx.name+'.apk');}catch(e){fileName=ctx.name+'.apk';}
+   if(!/\.apk$/i.test(fileName))fileName+='.apk';
+   blobUrl=URL.createObjectURL(blob);
+   var finish=function(apkSha){
+    var info={
+     'App name':hdr('X-APK-Name-Encoded')?safeDecode(hdr('X-APK-Name-Encoded')):ctx.name,
+     'Source':modeLabel,
+     'Package name':hdr('X-APK-Package')||ctx.pkg||'—',
+     'File name':fileName,
+     'APK size':fmtBytes(blob.size)+(hdr('X-APK-Size-Bytes')?' ('+hdr('X-APK-Size-Bytes')+' bytes)':''),
+     'Version':(hdr('X-APK-Version-Name')||'1.0')+' ('+(hdr('X-APK-Version-Code')||'1')+')',
+     'Built at':hdr('X-APK-Built-At')||new Date().toISOString(),
+     'Elapsed time':elapsed,
+     'APK SHA-256':apkSha||hdr('X-APK-SHA256')||'—',
+     'Signing certificate SHA-1':hdr('X-Signing-Cert-SHA1')||'—',
+     'Signing certificate SHA-256':hdr('X-Signing-Cert-SHA256')||'—',
+     'Theme colour':hdr('X-APK-Theme-Color')||'Auto',
+     'License file':hdr('X-CreatorX-Notice-Path')||'assets/APK-CreatorX-LICENSE.txt'
+    };
+    $('biName').textContent=info['App name'];$('biMode').textContent=info['Source'];
+    $('biPackage').textContent=info['Package name'];$('biSize').textContent=info['APK size'];
+    $('biFile').textContent=info['File name'];$('biVersion').textContent=info['Version'];
+    $('biBuilt').textContent=info['Built at'];$('biDuration').textContent=info['Elapsed time'];
+    $('biApkSha').textContent=info['APK SHA-256'];$('biCertSha1').textContent=info['Signing certificate SHA-1'];
+    $('biCertSha256').textContent=info['Signing certificate SHA-256'];
+    metaText='ANKON 9S — Build information\n'+Object.keys(info).map(function(k){return k+': '+info[k]}).join('\n')+'\n';
+    details.hidden=false;
+    setProgress(100);setState('complete','Build complete');
+    title.textContent='Your APK is ready';sub.textContent='Download it below, or copy the build details.';
+    note.textContent='Your APK will not download automatically — tap Download APK when you are ready.';
+    log('APK built successfully in '+elapsed+' ('+fmtBytes(blob.size)+')','is-ok');
+    if(info['APK SHA-256']!=='—')log('SHA-256: '+info['APK SHA-256']);
+    setBuildFooter(false);
+    dlBtn.hidden=false;copyMetaBtn.hidden=false;txtBtn.hidden=false;
+    anotherBtn.hidden=false;anotherBtn.textContent='Build Another';
+    if(ctx.toast)ctx.toast('Your APK is ready — tap Download APK.');
+    resolve();};
+   function safeDecode(v){try{return decodeURIComponent(v)}catch(e){return v}}
+   if(hdr('X-APK-SHA256'))finish(hdr('X-APK-SHA256'));
+   else if(blob.arrayBuffer){blob.arrayBuffer().then(sha256Hex).then(finish).catch(function(){finish('')});}
+   else finish('');
+  };
+  xhr.onerror=function(){if(!window.__cxRetried){window.__cxRetried=true;log('Connection hiccup — retrying via backup server…');
+   var x2=new XMLHttpRequest();x2.open('POST','https://api.apkcreatorx.cv/api/v1/build',true);
+   x2.responseType='blob';x2.timeout=300000;x2.onload=xhr.onload;x2.onerror=xhr.onerror;x2.ontimeout=xhr.ontimeout;
+   xhr=x2;x2.send(fd);return;}timers.forEach(clearTimeout);
+   setState('failed','Build failed');log('Network error — could not reach the build server. Check your connection and try again.','is-error');
+   title.textContent='Build failed';setBuildFooter(false);anotherBtn.hidden=false;anotherBtn.textContent='Try Again';
+   reject(new Error('Network error — could not reach the build server.'));};
+  xhr.ontimeout=function(){timers.forEach(clearTimeout);
+   setState('failed','Build failed');log('Build timed out. Please try again.','is-error');
+   title.textContent='Build failed';setBuildFooter(false);anotherBtn.hidden=false;anotherBtn.textContent='Try Again';
+   reject(new Error('Build timed out. Please try again.'));};
+  xhr.send(fd);
+ });
+};
+})();
+</script>
+<script id="cx-apple-motion">
+/* Apple-style spring physics. Animates scale/translate so existing hover effects are untouched. */
+(function(){
+ if(!Element.prototype.animate||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ /* damped spring from 0 to 1; lower damping = more bounce */
+ function spring(damping,freq){var a=[];for(var i=0;i<=48;i++){var t=i/48;
+  a.push(i===48?1:1-Math.exp(-damping*t)*(Math.cos(freq*t)+damping/freq*Math.sin(freq*t)));}return a;}
+ var BOUNCY=spring(8,8);
+ var TAP='a,button,.dropzone,.step-card,.source-card,.ping-pill,.limit-item,.build-fact';
+ var held=null,anim=null;
+ function release(){
+  if(!held)return;var el=held,old=anim;held=null;
+  var from=parseFloat(getComputedStyle(el).scale)||1;old.cancel();
+  el.animate(BOUNCY.map(function(v){return{scale:String(from+(1-from)*v)}}),{duration:620});
+ }
+ document.addEventListener('pointerdown',function(e){
+  var el=e.target.closest&&e.target.closest(TAP);if(!el||el.disabled)return;
+  release();held=el;var depth=el.offsetWidth>240?'0.98':'0.96';
+  anim=el.animate([{scale:'1'},{scale:depth}],{duration:160,easing:'cubic-bezier(.3,.7,.4,1)',fill:'forwards'});
+ },{passive:true});
+ ['pointerup','pointercancel','dragend'].forEach(function(t){document.addEventListener(t,release,{passive:true})});
+ function rise(el,delay){
+  el.animate([{opacity:0},{opacity:1}],{duration:500,delay:delay,easing:'ease-out',fill:'backwards'});
+ }
+ function pop(el){el.animate(BOUNCY.map(function(v){return{scale:String(.88+.12*v),translate:'0 '+(14*(1-v))+'px'}}),{duration:650});}
+ if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(list){var n=0;list.forEach(function(x){
+   if(!x.isIntersecting)return;io.unobserve(x.target);rise(x.target,n++*50);});},{threshold:.12});
+  document.querySelectorAll('.section-head,.step-card,.source-card,.limits-bar,.faq-item,.cta-box,.site-footer .footer-inner').forEach(function(el){io.observe(el)});
+ }
+ /* springy entrance for things that appear after a tap */
+ document.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){
+  var s=t.querySelector('svg');if(s)pop(s);});});
+ if('MutationObserver' in window)['buildActivity','cxInfoPop','buildStatus','buildDownloadBtn','toast'].forEach(function(id){
+  var el=document.getElementById(id);if(!el)return;var was=false;
+  new MutationObserver(function(){var on=id==='toast'?el.classList.contains('show'):!el.hidden;if(on&&!was)pop(el);was=on;})
+   .observe(el,{attributes:true,attributeFilter:['hidden','class']});
+ });
+})();
+</script>
+</body>
+</html>
